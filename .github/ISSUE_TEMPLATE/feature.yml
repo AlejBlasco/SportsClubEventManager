@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Fill in what you know. An estimate is a range with assumptions, not a promise: see the [estimation guide](https://github.com/AlejBlasco/tech-lead-playbook/blob/main/docs/estimation/guide.md).
+        Fill in what you know. An estimate is a range with assumptions, not a promise: see the [estimation guide](https://github.com/AlejBlasco/tech-lead-playbook/blob/master/docs/estimation/guide.md).
   - type: textarea
     id: problem
     attributes:
@@ -51,7 +51,7 @@ body:
     id: adr
     attributes:
       label: Needs an ADR?
-      description: "Why this field exists: a decision that is expensive to reverse should be written down before the code. See the [ADR guide](https://github.com/AlejBlasco/tech-lead-playbook/blob/main/docs/adr/README.md) for when to write one."
+      description: "Why this field exists: a decision that is expensive to reverse should be written down before the code. See the [ADR guide](https://github.com/AlejBlasco/tech-lead-playbook/blob/master/docs/adr/README.md) for when to write one."
       options:
         - "No"
         - "Yes"

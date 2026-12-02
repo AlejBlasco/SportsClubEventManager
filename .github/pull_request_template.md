@@ -2,7 +2,7 @@
 How to use: copy this file to .github/pull_request_template.md in your repository and GitHub will pre-fill every new pull request with it.
 Small project (one or two developers)? Delete the "Definition of done" and "High / Critical only" sections and keep the rest.
 Each comment under a heading says why the field exists. Delete the comments in your copy if you like.
-Source and background: https://github.com/AlejBlasco/tech-lead-playbook/blob/main/docs/definition-of-done.md
+Source and background: https://github.com/AlejBlasco/tech-lead-playbook/blob/master/docs/definition-of-done.md
 -->
 
 ## What changed
@@ -19,7 +19,7 @@ Source and background: https://github.com/AlejBlasco/tech-lead-playbook/blob/mai
 
 ## Risk level
 
-<!-- Why: risk decides how much review and testing this change needs, so the reviewer does not have to guess. Pick one. Examples for each level: https://github.com/AlejBlasco/tech-lead-playbook/blob/main/docs/definition-of-done.md#adapting-it-to-risk -->
+<!-- Why: risk decides how much review and testing this change needs, so the reviewer does not have to guess. Pick one. Examples for each level: https://github.com/AlejBlasco/tech-lead-playbook/blob/master/docs/definition-of-done.md#adapting-it-to-risk -->
 
 - [ ] Low
 - [ ] Normal
@@ -28,7 +28,7 @@ Source and background: https://github.com/AlejBlasco/tech-lead-playbook/blob/mai
 
 ## Definition of done
 
-<!-- Why: a checklist in front of the author at the moment of merging catches what a wiki page does not. This is the default list from https://github.com/AlejBlasco/tech-lead-playbook/blob/main/docs/definition-of-done.md. Small projects: delete this whole section. -->
+<!-- Why: a checklist in front of the author at the moment of merging catches what a wiki page does not. This is the default list from https://github.com/AlejBlasco/tech-lead-playbook/blob/master/docs/definition-of-done.md. Small projects: delete this whole section. -->
 
 - [ ] It does what the ticket asked, and I have seen it work (run it, not just compile it).
 - [ ] Tests cover the risky parts of the change (money, state transitions, personal data, failure paths).

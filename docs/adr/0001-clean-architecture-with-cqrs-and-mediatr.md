@@ -79,8 +79,8 @@ What the repository does **not** record: why Clean Architecture was preferred ov
 
 ## Principles applied
 
-- [P6. Design for change where change is expensive](https://github.com/AlejBlasco/tech-lead-playbook/blob/main/docs/principles.md): persistence and external providers (n8n, Prometheus metrics, password hashing, token service) sit behind interfaces defined in `Application`.
-- [P1. Simplicity over complexity](https://github.com/AlejBlasco/tech-lead-playbook/blob/main/docs/principles.md): set partly aside here. The structure is heavier than the feature set strictly requires, and the repository does not record why that was accepted.
+- [P6. Design for change where change is expensive](https://github.com/AlejBlasco/tech-lead-playbook/blob/master/docs/principles.md): persistence and external providers (n8n, Prometheus metrics, password hashing, token service) sit behind interfaces defined in `Application`.
+- [P1. Simplicity over complexity](https://github.com/AlejBlasco/tech-lead-playbook/blob/master/docs/principles.md): set partly aside here. The structure is heavier than the feature set strictly requires, and the repository does not record why that was accepted.
 
 ## Revisit triggers
 

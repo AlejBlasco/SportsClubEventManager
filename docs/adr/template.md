@@ -66,7 +66,7 @@ Keep it to one or two pages. If a section has nothing real to say, say so in a s
 
 *Why: makes the reasoning traceable to shared values, and shows when the decision departs from them.*
 
-- [P?. Name](https://github.com/AlejBlasco/tech-lead-playbook/blob/main/docs/principles.md): how it applied, or why it was set aside
+- [P?. Name](https://github.com/AlejBlasco/tech-lead-playbook/blob/master/docs/principles.md): how it applied, or why it was set aside
 
 ## Revisit triggers
 

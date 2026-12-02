@@ -1,6 +1,6 @@
 # Architecture Decision Records
 
-This folder records the significant technical decisions of SportsClubEventManager: the situation, the options, what was chosen and why. The format and the criteria for writing one follow the [playbook's ADR guide](https://github.com/AlejBlasco/tech-lead-playbook/blob/main/docs/adr/README.md). New ADRs start from [`template.md`](template.md).
+This folder records the significant technical decisions of SportsClubEventManager: the situation, the options, what was chosen and why. The format and the criteria for writing one follow the [playbook's ADR guide](https://github.com/AlejBlasco/tech-lead-playbook/blob/master/docs/adr/README.md). New ADRs start from [`template.md`](template.md).
 
 The first three ADRs were **written retroactively** from the repository contents (code, configuration, `docs/` and git history). The original discussions are not recorded. Where the reasoning is missing, the ADR says "reasoning not recorded" instead of inventing it, and options labelled "considered now" were not weighed at the time.
 

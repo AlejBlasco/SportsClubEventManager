@@ -86,8 +86,8 @@ Not recorded: why Google was the only external provider, why JWT with a symmetri
 
 ## Principles applied
 
-- [P4. Quality is shared](https://github.com/AlejBlasco/tech-lead-playbook/blob/main/docs/principles.md): security choices were written down with rejected alternatives next to the implementation.
-- [P1. Simplicity over complexity](https://github.com/AlejBlasco/tech-lead-playbook/blob/main/docs/principles.md): BCrypt chosen over Argon2id explicitly because it is simpler and sufficient.
+- [P4. Quality is shared](https://github.com/AlejBlasco/tech-lead-playbook/blob/master/docs/principles.md): security choices were written down with rejected alternatives next to the implementation.
+- [P1. Simplicity over complexity](https://github.com/AlejBlasco/tech-lead-playbook/blob/master/docs/principles.md): BCrypt chosen over Argon2id explicitly because it is simpler and sufficient.
 
 ## Revisit triggers
 

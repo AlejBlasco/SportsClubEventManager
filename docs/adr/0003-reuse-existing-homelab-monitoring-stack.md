@@ -60,7 +60,7 @@ Not recorded: who else uses the shared stack, how the monitoring stack's ownersh
 
 - The production observability setup cannot be reproduced from this repository alone: it needs a scrape-config edit on the host, a provisioning step in the shared Grafana and a Cloudflare tunnel rule (documented as manual steps in `observability.md`).
 - The doc records that issues #42 and #43 were closed on GitHub before the manual production work was done, so "closed" did not mean "working in production" until 2026-07-14.
-- Scrape targets use a fixed host IP and ports (fixed host IP and ports), which breaks if the host address changes.
+- Scrape targets use a fixed host IP and ports, which breaks if the host address changes.
 - The datasource must have a distinct name (`SportsClubEventManager - Prometheus`) to avoid a provisioning clash with the existing one.
 
 ## Risks
@@ -73,8 +73,8 @@ Not recorded: who else uses the shared stack, how the monitoring stack's ownersh
 
 ## Principles applied
 
-- [P1. Simplicity over complexity](https://github.com/AlejBlasco/tech-lead-playbook/blob/main/docs/principles.md): do not run a second copy of what already exists.
-- [P3. Trade-offs are explicit](https://github.com/AlejBlasco/tech-lead-playbook/blob/main/docs/principles.md): the cost, a manual out-of-repo step, is spelled out in the observability guide.
+- [P1. Simplicity over complexity](https://github.com/AlejBlasco/tech-lead-playbook/blob/master/docs/principles.md): do not run a second copy of what already exists.
+- [P3. Trade-offs are explicit](https://github.com/AlejBlasco/tech-lead-playbook/blob/master/docs/principles.md): the cost, a manual out-of-repo step, is spelled out in the observability guide.
 
 ## Revisit triggers
 

@@ -1,7 +1,7 @@
 <!--
 How to use: copy this file to docs/milestone-plan.md, or one file per milestone, and fill in every section.
 The line in italics under each heading says why the section exists. Delete those lines in your copy if you like.
-Keep it to one page. Background: https://github.com/AlejBlasco/tech-lead-playbook/blob/main/docs/estimation/guide.md
+Keep it to one page. Background: https://github.com/AlejBlasco/tech-lead-playbook/blob/master/docs/estimation/guide.md
 -->
 
 # Milestone: name of the milestone
@@ -30,7 +30,7 @@ Keep it to one page. Background: https://github.com/AlejBlasco/tech-lead-playboo
 
 ## Estimate
 
-*Why: a range with a confidence level tells the reader how much to trust the date. A single number is read as a promise. See the estimation guide: https://github.com/AlejBlasco/tech-lead-playbook/blob/main/docs/estimation/guide.md*
+*Why: a range with a confidence level tells the reader how much to trust the date. A single number is read as a promise. See the estimation guide: https://github.com/AlejBlasco/tech-lead-playbook/blob/master/docs/estimation/guide.md*
 
 | | Effort (person-days) | Duration (weeks) |
 |---|---|---|

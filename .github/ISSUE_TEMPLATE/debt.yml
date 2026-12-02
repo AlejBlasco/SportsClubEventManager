@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Use this for debt, not for bugs or missing features. The fields match the register in the [technical debt guide](https://github.com/AlejBlasco/tech-lead-playbook/blob/main/docs/technical-debt.md), which also explains how items are prioritised. Do not paste personal data or secrets.
+        Use this for debt, not for bugs or missing features. The fields match the register in the [technical debt guide](https://github.com/AlejBlasco/tech-lead-playbook/blob/master/docs/technical-debt.md), which also explains how items are prioritised. Do not paste personal data or secrets.
   - type: textarea
     id: what
     attributes:
