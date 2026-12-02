@@ -71,6 +71,8 @@ La aplicación sigue una arquitectura en capas (Clean Architecture), con separac
 
 Para una vista más formal, orientada a quien evalúa el proyecto sin conocer el código: diagramas C4 (Contexto y Contenedores), el modelo Entidad-Relación verificado contra las migraciones, sequence diagrams de los flujos principales y el flujo de CI/CD, todos catalogados en [`docs/architecture/diagrams/`](docs/architecture/diagrams/).
 
+Las decisiones técnicas más relevantes se registran como ADR (Architecture Decision Records) en [`docs/adr/`](docs/adr/), siguiendo las prácticas del [tech-lead-playbook](https://github.com/AlejBlasco/tech-lead-playbook).
+
 ## g. Funcionalidades principales
 
 Cada funcionalidad está documentada en detalle en [`docs/operations/`](docs/operations/), con un diagrama de flujo Mermaid y su explicación.
