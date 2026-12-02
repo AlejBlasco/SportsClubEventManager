@@ -10,7 +10,7 @@
 
 The application exposes Prometheus metrics at `/metrics` on both `Api` and `Web` (issue #42, `prometheus-net`, with custom business metrics through `IApplicationMetrics`). Issue #43 asked for a Grafana dashboard. The development `docker-compose.yml` includes Prometheus, Grafana, node-exporter and cAdvisor. The production deployment runs on a personal homelab with Docker Compose and Portainer (`docs/deployment/homelab-deployment.md`).
 
-`docs/observability/observability.md` states that the most important design decision of this work is that the project does **not** deploy its own Prometheus or Grafana in production, because the homelab already has a separate, shared `monitoring` stack (Portainer stack id 16) with Prometheus, Grafana, node-exporter and cAdvisor. The same document says the design was corrected on 2026-07-12 and 2026-07-13, and points to the full history in `.claude/docs/sdlc/design/issue-43-dashboard-grafana-monitorizacion.md` (Appendix A and "Risks and open decisions", item 7).
+`docs/observability/observability.md` states that the most important design decision of this work is that the project does **not** deploy its own Prometheus or Grafana in production, because the homelab already has a separate, shared `monitoring` stack (Portainer stack id 16) with Prometheus, Grafana, node-exporter and cAdvisor. The same document says the design was corrected on 2026-07-12 and 2026-07-13, and refers to a design document with the full history. That design history is not versioned in this repository.
 
 ## Constraints
 
@@ -46,7 +46,7 @@ In production, `api` and `web` only expose `/metrics`. Prometheus and Grafana ar
 
 From `docs/observability/observability.md` and the comment in `infrastructure/docker-compose/docker-compose.prod.yml`: avoid duplicating the metrics the homelab already collects, and avoid port collisions. The compose file carries an explicit "on purpose" comment so nobody adds the services back.
 
-Not recorded: who else uses the shared stack, how the monitoring stack's ownership and change control work, and what the earlier, wrong design on 2026-07-12 assumed. Reasoning for the original (superseded) design is not recorded here; it lives in the issue #43 design file under `.claude/docs/`.
+Not recorded: who else uses the shared stack, how the monitoring stack's ownership and change control work, and what the earlier, wrong design on 2026-07-12 assumed. Reasoning for the original (superseded) design is not recorded in any tracked file.
 
 ## Consequences
 
@@ -60,7 +60,7 @@ Not recorded: who else uses the shared stack, how the monitoring stack's ownersh
 
 - The production observability setup cannot be reproduced from this repository alone: it needs a scrape-config edit on the host, a provisioning step in the shared Grafana and a Cloudflare tunnel rule (documented as manual steps in `observability.md`).
 - The doc records that issues #42 and #43 were closed on GitHub before the manual production work was done, so "closed" did not mean "working in production" until 2026-07-14.
-- Scrape targets use a fixed host IP and ports (`192.168.1.100:5240` and `:5123`), which breaks if the host address changes.
+- Scrape targets use a fixed host IP and ports (fixed host IP and ports), which breaks if the host address changes.
 - The datasource must have a distinct name (`SportsClubEventManager - Prometheus`) to avoid a provisioning clash with the existing one.
 
 ## Risks

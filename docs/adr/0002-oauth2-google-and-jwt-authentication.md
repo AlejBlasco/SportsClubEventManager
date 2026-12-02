@@ -94,4 +94,4 @@ Not recorded: why Google was the only external provider, why JWT with a symmetri
 - A second client (mobile app, third-party integration) needs tokens, which would justify asymmetric signing or a dedicated identity provider.
 - The user base needs MFA, password reset by email or social providers other than Google.
 - The signing secret has to be rotated and the current setup cannot do it without logging everyone out.
-- A security review (the SDLC gate defined in `CLAUDE.md`) records findings against the token or cookie design.
+- A security review records findings against the token or cookie design.

@@ -10,16 +10,16 @@
 
 SportsClubEventManager is a Master's thesis prototype that digitises event registration for a sport shooting club (see the README). It grew through several iterations: read-only API, self-registration, Blazor UI, authentication and roles, admin panel, CSV import, metrics, n8n notifications and CI/CD.
 
-The very first commit already creates the solution with the layered structure (`Domain`, `Application`, `Infrastructure`, `Api`, `Web`, plus `Shared`). The README says the project was started from the author's own solution template, [BlitzSliceForge](https://github.com/AlejBlasco/BlitzSliceForge), "a .NET solution template in Clean Architecture". The repository's `CLAUDE.md` also declares this structure as "enforced". `docs/architecture/architecture.md` describes the result and the patterns in use.
+The very first commit already creates the solution with the layered structure (`Domain`, `Application`, `Infrastructure`, `Api`, `Web`, plus `Shared`). The README says the project was started from the author's own solution template, [BlitzSliceForge](https://github.com/AlejBlasco/BlitzSliceForge), "a .NET solution template in Clean Architecture". `docs/architecture/architecture.md` describes the result and the patterns in use.
 
 ## Constraints
 
 Only constraints that the repository evidences are listed.
 
 - Single author, academic context, with a TFM (Master's thesis) deliverable. Team size is not stated anywhere, but the commit history and the "personal projects" section of the README point to one person.
-- The project must stay testable at several levels: the testing stack in `CLAUDE.md` is xUnit, NSubstitute, bUnit, Testcontainers and WireMock.Net.
+- The project must stay testable at several levels: the test projects under `tests/` reference xUnit, NSubstitute, bUnit, Testcontainers (`Testcontainers.MsSql`), WireMock.Net, Respawn and `Microsoft.AspNetCore.Mvc.Testing`.
 - Stack is .NET 10 with EF Core on SQL Server, ASP.NET Core Web API and Blazor Server.
-- The structure is mandated by the project rules in `CLAUDE.md` (soft for the author, who wrote those rules; hard for any agent working in the repo).
+- The dependency rule is stated in `docs/architecture/architecture.md` (section 1) and materialised by the `ProjectReference` entries in the `.csproj` files (section 3): `Domain` references no other project and `Application` references only `Domain` and `Shared`. Whether it was ever a hard requirement is not recorded.
 
 ## Options considered
 
@@ -76,11 +76,10 @@ What the repository does **not** record: why Clean Architecture was preferred ov
 |---|---|---|---|
 | The pin to MediatR 12.x blocks future upgrades, or the library stops being maintained on that line | Not assessed in the repository | Medium | The version range is pinned deliberately (reason not recorded); watch the dependabot PRs configured in `.github/dependabot.yml` |
 | Ceremony slows small changes | Medium (inferred) | Low | Keep one folder per use case; do not add layers beyond the existing ones |
-| Rules in `CLAUDE.md` and the real structure drift | Low (inferred) | Medium | `architecture.md` says it is derived from real code; keep it in sync when projects change |
 
 ## Principles applied
 
-- [P6. Design for change where change is expensive](https://github.com/AlejBlasco/tech-lead-playbook/blob/main/docs/principles.md): the persistence and external providers are the parts expected to change, and they sit behind interfaces.
+- [P6. Design for change where change is expensive](https://github.com/AlejBlasco/tech-lead-playbook/blob/main/docs/principles.md): persistence and external providers (n8n, Prometheus metrics, password hashing, token service) sit behind interfaces defined in `Application`.
 - [P1. Simplicity over complexity](https://github.com/AlejBlasco/tech-lead-playbook/blob/main/docs/principles.md): set partly aside here. The structure is heavier than the feature set strictly requires, and the repository does not record why that was accepted.
 
 ## Revisit triggers
