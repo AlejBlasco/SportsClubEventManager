@@ -9,6 +9,9 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <!-- AngleSharp comes in through bunit 1.x, which is binary-incompatible with the patched
+         1.5.0 release. Test-only dependency: remove this suppression when moving to bunit 2.x. -->
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-pgww-w46g-26qg" />
     <PackageReference Include="bunit" Version="1.*" />
     <PackageReference Include="FluentAssertions" Version="7.*" />
     <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="10.*" />
