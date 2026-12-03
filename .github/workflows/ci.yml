@@ -39,9 +39,10 @@ jobs:
           dotnet test tests/SportsClubEventManager.Application/SportsClubEventManager.Application.csproj --configuration Release --no-build --verbosity normal --collect:"XPlat Code Coverage" --results-directory ./TestResults
           dotnet test tests/SportsClubEventManager.Infrastructure/SportsClubEventManager.Infrastructure.csproj --configuration Release --no-build --verbosity normal --collect:"XPlat Code Coverage" --results-directory ./TestResults
           dotnet test tests/SportsClubEventManager.Web.Tests/SportsClubEventManager.Web.Tests.csproj --configuration Release --no-build --verbosity normal --collect:"XPlat Code Coverage" --results-directory ./TestResults
+          dotnet test tests/SportsClubEventManager.Api/SportsClubEventManager.Api.csproj --configuration Release --no-build --verbosity normal --collect:"XPlat Code Coverage" --results-directory ./TestResults
 
-      # - name: Integration Tests
-      #   run: dotnet test tests/SportsClubEventManager.IntegrationTests/SportsClubEventManager.IntegrationTests.csproj --configuration Release --no-build --verbosity normal --collect:"XPlat Code Coverage" --results-directory ./TestResults
+      - name: Integration Tests
+        run: dotnet test tests/SportsClubEventManager.IntegrationTests/SportsClubEventManager.IntegrationTests.csproj --configuration Release --no-build --verbosity normal --collect:"XPlat Code Coverage" --results-directory ./TestResults
 
       # - name: Install ReportGenerator
       #   run: dotnet tool install --global dotnet-reportgenerator-globaltool
