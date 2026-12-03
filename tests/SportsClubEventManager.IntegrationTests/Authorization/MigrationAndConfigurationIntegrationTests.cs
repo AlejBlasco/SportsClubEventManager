@@ -3,7 +3,9 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Data.SqlClient;
+using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
 using Respawn;
 using SportsClubEventManager.Domain.Enums;
 using SportsClubEventManager.Infrastructure.Persistence;
@@ -310,8 +312,19 @@ public class MigrationAndConfigurationIntegrationTests
     /// <summary>
     /// Tests that verify API configuration validation related to authorization.
     /// </summary>
-    public sealed class WhenApiStartsWithRoleBasedAuthorization
+    public sealed class WhenApiStartsWithRoleBasedAuthorization : IClassFixture<DatabaseFixture>
     {
+        private readonly DatabaseFixture _fixture;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="WhenApiStartsWithRoleBasedAuthorization"/> class.
+        /// </summary>
+        /// <param name="fixture">The database fixture providing SQL Server container access.</param>
+        public WhenApiStartsWithRoleBasedAuthorization(DatabaseFixture fixture)
+        {
+            _fixture = fixture;
+        }
+
         /// <summary>
         /// Verifies that API requires authorization configuration to start.
         /// </summary>
@@ -336,7 +349,7 @@ public class MigrationAndConfigurationIntegrationTests
         public void ApiConfiguration_WithoutJwtSecretKey_FailsAtStartup()
         {
             // Arrange
-            using var factory = new WebApplicationFactory<Program>()
+            using var factory = CreateFactory()
                 .WithWebHostBuilder(builder =>
                 {
                     builder.ConfigureAppConfiguration((_, config) =>
@@ -365,7 +378,7 @@ public class MigrationAndConfigurationIntegrationTests
         public void ApiConfiguration_WithShortJwtSecretKey_FailsAtStartup()
         {
             // Arrange
-            using var factory = new WebApplicationFactory<Program>()
+            using var factory = CreateFactory()
                 .WithWebHostBuilder(builder =>
                 {
                     builder.ConfigureAppConfiguration((_, config) =>
@@ -394,7 +407,7 @@ public class MigrationAndConfigurationIntegrationTests
         public void ApiConfiguration_WithEmptyCorsOriginsInProduction_FailsAtStartup()
         {
             // Arrange
-            using var factory = new WebApplicationFactory<Program>()
+            using var factory = CreateFactory()
                 .WithWebHostBuilder(builder =>
                 {
                     builder.UseEnvironment("Production");
@@ -420,6 +433,31 @@ public class MigrationAndConfigurationIntegrationTests
             // Assert
             var thrown = act.Should().Throw<Exception>().Which;
             CollectAllMessages(thrown).Should().Contain(message => message.Contains("Cors:AllowedOrigins"));
+        }
+
+        /// <summary>
+        /// Creates an API factory that uses the test container instead of the configured LocalDB,
+        /// because Program applies migrations before the startup validation under test runs.
+        /// </summary>
+        /// <returns>The configured factory.</returns>
+        private WebApplicationFactory<Program> CreateFactory()
+        {
+            return new WebApplicationFactory<Program>()
+                .WithWebHostBuilder(builder =>
+                {
+                    builder.ConfigureTestServices(services =>
+                    {
+                        var descriptor = services.SingleOrDefault(
+                            d => d.ServiceType == typeof(DbContextOptions<AppDbContext>));
+                        if (descriptor != null)
+                        {
+                            services.Remove(descriptor);
+                        }
+
+                        services.AddDbContext<AppDbContext>(options =>
+                            options.UseSqlServer(_fixture.ConnectionString));
+                    });
+                });
         }
 
         /// <summary>
